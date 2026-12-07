@@ -16,10 +16,10 @@ const aes256Encrypt = (block, key) => {
 const xor = (a, b) => Buffer.from(a.map((byte, i) => byte ^ b[i]))
 
 // BIP38 EC-multiply "printer" step: intermediate code -> encrypted private key + confirmation code.
-// Like a spec-compliant generator, it sets the lot/sequence flag (0x04) when the magic ends in 0x53.
+// Like a spec-compliant generator, it sets the lot/sequence flag (0x04) when the magic ends in 0x51.
 export function printFromIntermediate (intermediate, seedb, compressed = true) {
   const decoded = bs58.decode(intermediate)
-  const lotSequencePresent = decoded[7] === 0x53
+  const lotSequencePresent = decoded[7] === 0x51
   const ownerEntropy = decoded.slice(8, 16)
   const passpoint = decoded.slice(16, 49)
   const flagByte = (compressed ? 0x20 : 0x00) | (lotSequencePresent ? 0x04 : 0x00)
