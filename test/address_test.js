@@ -20,6 +20,7 @@ import {
   getQtcAddress,
   getDigiByteAddress,
 } from '../src/CryptoAddress'
+import { publicKeyConvert } from 'secp256k1'
 
 describe('Test crypto currency address generate', () => {
   const publicKeyHex = "036a093266f21121b01ced5b6cdfbcf7ffdc0816ed18258a879ae09bde836d8602"
@@ -102,5 +103,13 @@ describe('Test crypto currency address generate', () => {
   it('get digibyte address successfully', () => {
     const address = getDigiByteAddress(publicKeyHex)
     expect(address).to.equals("D8YBBdoEyuZVvd3V8vNva9CKD9svqbUEo2")
+  })
+
+  it('derives XRP, BNB and ATOM addresses from the compressed key, even for an uncompressed input', () => {
+    const uncompressed = Buffer.from(publicKeyConvert(Buffer.from(publicKeyHex, 'hex'), false)).toString('hex')
+    expect(uncompressed.length).to.equals(130)
+    expect(getXRPAddress(uncompressed)).to.equals(getXRPAddress(publicKeyHex))
+    expect(getBnbAddress(uncompressed)).to.equals(getBnbAddress(publicKeyHex))
+    expect(getAtomAddress(uncompressed)).to.equals(getAtomAddress(publicKeyHex))
   })
 })
