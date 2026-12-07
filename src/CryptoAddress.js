@@ -9,6 +9,10 @@ import createKeccakHash from 'keccak'
 import cashaddr from 'cashaddrjs'
 import confluxAddr from 'conflux-address-js'
 
+// XRP, BNB and Cosmos accounts are always derived from the 33-byte compressed public key.
+const compressedPublicKey = publicKeyHex =>
+  Buffer.from(publicKeyConvert(Buffer.from(publicKeyHex, 'hex'), true))
+
 export const getBitcoinSeriesAddress = (publicKeyHex, currency) => {
   const pubkey = Buffer.from(publicKeyHex, 'hex')
   const network = coinInfo(currency).toBitcoinJS()
@@ -72,8 +76,7 @@ export const getSegwitAddress = publicKeyHex => {
 }
 
 export const getXRPAddress = publicKeyHex => {
-  const pubkey = Buffer.from(publicKeyHex, 'hex')
-  const hash = crypto.hash160(pubkey)
+  const hash = crypto.hash160(compressedPublicKey(publicKeyHex))
   return encodeAccountID(Buffer.from(hash))
 }
 
@@ -90,8 +93,7 @@ export const getQtumAddress = publicKeyHex => {
 }
 
 export const getBnbAddress = publicKeyHex => {
-  const pubkey = Buffer.from(publicKeyHex, 'hex')
-  const hash = crypto.hash160(pubkey)
+  const hash = crypto.hash160(compressedPublicKey(publicKeyHex))
   let words = bech32.toWords(Buffer.from(hash))
   return bech32.encode('bnb', words)
 }
@@ -172,8 +174,7 @@ export const getFilAddress = publicKeyHex => {
 }
 
 export const getAtomAddress = publicKeyHex => {
-  const pubkey = Buffer.from(publicKeyHex, 'hex')
-  const hash = crypto.hash160(pubkey)
+  const hash = crypto.hash160(compressedPublicKey(publicKeyHex))
   let words = bech32.toWords(Buffer.from(hash))
   return bech32.encode('cosmos', words)
 }
