@@ -13,7 +13,7 @@ describe('Test BIP38 intermediate code', function() {
 
   it('uses the no-lot/sequence magic, matching how the passpoint is computed', async () => {
     const decoded = bs58.decode(await genIntermediate(PASSPHRASE))
-    expect(decoded.slice(0, 8).toString('hex')).to.equals('2ce9b3e1ff39e251')
+    expect(decoded.slice(0, 8).toString('hex')).to.equals('2ce9b3e1ff39e253')
   })
 
   it('round-trips through a spec-compliant EC-multiply generator', async () => {
