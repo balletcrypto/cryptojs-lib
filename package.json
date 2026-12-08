@@ -10,7 +10,7 @@
     "blakejs": "^1.1.0",
     "bs58": "^4.0.1",
     "bs58check": "^2.1.2",
-    "cashaddrjs": "https://github.com/balletcrypto/cashaddrjs",
+    "cashaddrjs": "https://github.com/balletcrypto/cashaddrjs#1af672750fa6779c17be9b02cfe69f1fb184e7f1",
     "coininfo": "^5.1.0",
     "conflux-address-js": "^1.0.4",
     "keccak": "^3.0.1",
