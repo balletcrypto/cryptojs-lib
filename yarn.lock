@@ -1174,7 +1174,7 @@ caniuse-lite@^1.0.30001810:
   resolved "https://registry.yarnpkg.com/caniuse-lite/-/caniuse-lite-1.0.30001810.tgz#4970b477dea3278374de9bc43aa8f5d39fc3cda2"
   integrity sha512-TITQPUkaz+aVk5GL6NhOdwk1aEaNTSDPsGFWrTuhKGtjTF70jL/Oht2W4c6rXUe5fu7Ie19VIahAXHIIiWWNeg==
 
-"cashaddrjs@https://github.com/balletcrypto/cashaddrjs":
+"cashaddrjs@https://github.com/balletcrypto/cashaddrjs#1af672750fa6779c17be9b02cfe69f1fb184e7f1":
   version "0.4.4"
   resolved "https://github.com/balletcrypto/cashaddrjs#1af672750fa6779c17be9b02cfe69f1fb184e7f1"
   dependencies:
